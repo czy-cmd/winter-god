@@ -467,3 +467,35 @@
   .cbt-controls{gap:10px}
   .cbt-skills{gap:8px}
 }
+
+/* R2 · 移动端战斗操作区：两行网格，避免与 HP / 彼此重叠 */
+@media (max-width:820px){
+  .cbt-controls{
+    right:10px;bottom:12px;width:208px;gap:8px;
+    display:grid;grid-template-columns:1fr 1fr;
+    grid-template-areas:"skills skills" "atk dodge";
+    align-items:end;justify-items:center;
+  }
+  .cbt-skills{grid-area:skills;gap:6px;width:100%;justify-content:center}
+  .cbt-attack{grid-area:atk;width:64px;height:64px}
+  .cbt-attack b{font-size:16px;letter-spacing:.14em}
+  .cbt-attack em{font-size:8px}
+  .cbt-skill{width:58px;height:62px;padding:6px 4px 9px;gap:2px}
+  .cbt-skill-k{left:4px;top:3px;font-size:8px;padding:0 3px}
+  .cbt-skill-n{font-size:9px;line-height:1.25;margin-top:5px}
+  .cbt-skill-cd{font-size:8.5px}
+  .cbt-skill-ring{left:6px;right:6px;bottom:5px;height:2px}
+  .cbt-dodge{grid-area:dodge;width:50px;height:50px}
+  .cbt-dodge b{font-size:11px}
+  .cbt-dodge em{display:none}
+  .cbt-dodge-cd{display:none}
+  .cbt-left{left:10px;bottom:152px;width:190px;gap:6px}
+  .cbt-hp-num{min-width:54px;font-size:10px}
+  .cbt-status{font-size:9px;line-height:1.6}
+}
+@media (max-width:420px){
+  .cbt-controls{width:196px}
+  .cbt-skill{width:54px;height:60px}
+  .cbt-attack{width:60px;height:60px}
+  .cbt-dodge{width:46px;height:46px}
+}

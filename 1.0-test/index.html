@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<meta name="description" content="冬夜 · 造神计划 v0.0.1 - snapshot 1 —— 在永冬里守一间小店，慢慢把火炉烧成神。">
+<title>冬夜 · 造神计划</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/store.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/combat.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 店铺 / 世界层 -->
+  <div id="storeRoot" class="store-root" aria-hidden="false"></div>
+
+  <!-- 战斗 / 森林画布 -->
+  <canvas id="gameCanvas" class="game-canvas" width="1280" height="720"></canvas>
+
+  <!-- 常驻 HUD -->
+  <div id="hudRoot" class="hud-root"></div>
+
+  <!-- 系统 / 充值 / 抽卡 / 对话 / 三选一 -->
+  <div id="overlayRoot" class="overlay-root"></div>
+
+  <!-- 启动页 / 结局页 -->
+  <div id="screenRoot" class="screen-root"></div>
+
+  <!-- 浮动提示 -->
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+</div>
+
+<noscript>
+  <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#05080d;color:#ece6d8;font:14px/2 'Microsoft YaHei',sans-serif;text-align:center;padding:32px">
+    这间小店需要 JavaScript 才能把火点着。<br>请在浏览器设置里允许 JavaScript 后重新打开。
+  </div>
+</noscript>
+
+<!-- ============ 基础 ============ -->
+<script src="js/core.js"></script>
+<!-- ============ 数据（数值唯一来源） ============ -->
+<script src="js/data/balance.js"></script>
+<script src="js/data/guests.js"></script>
+<script src="js/data/items.js"></script>
+<script src="js/data/tasks.js"></script>
+<script src="js/data/research.js"></script>
+<script src="js/data/endings.js"></script>
+<!-- ============ 表现 ============ -->
+<script src="js/sprites.js"></script>
+<script src="js/iso.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/story.js"></script>
+<script src="js/store.js"></script>
+<script src="js/economy.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/forest.js"></script>
+<script src="js/system.js"></script>
+<script src="js/recharge.js"></script>
+<script src="js/gacha.js"></script>
+<!-- ============ 装配 ============ -->
+<script src="js/main.js"></script>
+<script src="js/dev.js"></script>
+</body>
+</html>

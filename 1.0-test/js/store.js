@@ -169,6 +169,23 @@
       var z = Iso.fitScale(window.innerWidth, window.innerHeight);
       document.documentElement.style.setProperty('--store-scale', z);
       this.stage.style.setProperty('--z', z);
+      this.positionFurnaceCard();
+    },
+
+    /* 让火炉参数卡始终落在左侧资源条下方，避免压住“试纸” */
+    positionFurnaceCard: function () {
+      if (!this.furnaceCard) return;
+      if (window.innerWidth <= 820) {
+        this.furnaceCard.style.top = '';
+        return;
+      }
+      var rail = document.querySelector('.hud-bl');
+      var top = 344;
+      if (rail) {
+        var r = rail.getBoundingClientRect();
+        if (r && r.height > 0 && r.bottom > 0) top = Math.ceil(r.bottom + 14);
+      }
+      this.furnaceCard.style.top = top + 'px';
     },
 
     /* ---------------- 玩家移动 ---------------- */
@@ -548,27 +565,33 @@
       var panel = U.el('div', 'panel');
       panel.style.width = 'min(92vw,540px)';
       var build = function () {
-        var body = '';
+        var options = '', note = '';
         if (!dish.meat) {
-          body = '<button class="serve-item" data-dish="' + dish.id + '">' +
+          options = '<button class="serve-item" data-dish="' + dish.id + '">' +
             '<span class="si-name">' + dish.name + '</span><span class="si-meta">' + dish.price + ' 雪币 · 不用肉</span></button>';
+          note = '客人点的是这道，直接上。';
         } else if (!run.meat.length) {
-          body = '<div class="serve-empty">没有肉。<br>可以改做热汤，但客人可能会失望。</div>' +
-            '<button class="serve-item" data-soup="1"><span class="si-name">雪夜热汤</span><span class="si-meta">15 雪币 · 不用肉</span></button>';
+          options = '<button class="serve-item" data-soup="1">' +
+            '<span class="si-name">雪夜热汤</span><span class="si-meta">15 雪币 · 不用肉</span></button>';
+          note = '没有肉，只能先上一碗热汤。客人可能会失望，但总比空着锅强。';
         } else {
-          body = run.meat.map(function (m, i) {
+          options = run.meat.map(function (m, i) {
             var meta = m.tested ? (m.poison ? '已检测 · 含寒毒' : '已检测 · 安全') : '未检测 · 有风险';
             return '<button class="serve-item' + (m.tested && m.poison ? ' poison' : '') + '" data-meat="' + i + '">' +
               '<span class="si-name">' + dish.name + ' · 肉 #' + (i + 1) + '</span>' +
               '<span class="si-meta">' + meta + ' · ' + dish.price + ' 雪币</span></button>';
           }).join('');
+          note = '未检测的肉直接下锅，客人吃出寒毒会当场暴起。检测台的试纸不多了。';
         }
         panel.innerHTML =
           '<div class="panel-head"><div><h2 class="panel-title" style="font-size:21px">上菜</h2>' +
           '<div class="panel-sub">' + g.data.name + ' 点了：' + dish.name + '</div></div>' +
           '<button class="btn ghost sm" data-close>再想想</button></div>' +
-          '<div class="panel-body"><div class="serve-list">' + body + '</div>' +
-          '<div class="f-route">未检测的肉直接下锅，客人吃出寒毒会当场暴起。检测台的试纸不多了。</div></div>';
+          '<div class="panel-body serve-body">' +
+          '  <div class="serve-label">可上的菜</div>' +
+          '  <div class="serve-list">' + options + '</div>' +
+          '  <div class="serve-note">' + note + '</div>' +
+          '</div>';
         panel.querySelector('[data-close]').onclick = function () { DY.UI.closeOverlay('serve'); };
         U.qsa('[data-meat]', panel).forEach(function (b) {
           b.onclick = function () { self.finishServe(g, dish.id, +b.dataset.meat); };
@@ -1050,6 +1073,7 @@
       }
       this.repairVisuals();
       this.refreshActionBar();
+      this.positionFurnaceCard();
     },
 
     refreshActionBar: function () {
